@@ -1,27 +1,27 @@
 resource "aws_vpc" "create_vpc" {
-  cidr_block = "10.0.0.0/16"
+  cidr_block = var.vpc_cidr
   instance_tenancy = "default"
 
   tags = {
-    Name = "morel-vpc"
+    Name = "${var.naming_prefix}-vpc"
   }
 }
 
 resource "aws_subnet" "create_prv_subnet" {
     vpc_id = aws_vpc.create_vpc.id
-    cidr_block = "10.0.1.0/24"
+    cidr_block = var.prv_subnet_cidr
 
     tags = {
-        Name = "morel-private-subnet"
+        Name = "${var.naming_prefix}-private-subnet"
     }
 }
 
 resource "aws_subnet" "create_pub_subnet" {
     vpc_id = aws_vpc.create_vpc.id
-    cidr_block = "10.0.101.0/24"
+    cidr_block = var.pub_subnet_cidr
 
     tags = {
-        Name = "morel-public-subnet"
+        Name = "${var.naming_prefix}-public-subnet"
     }
 }
 
@@ -29,7 +29,7 @@ resource "aws_internet_gateway" "create_igw" {
     vpc_id = aws_vpc.create_vpc.id
 
     tags = {
-        Name = "morel-igw"
+        Name = "${var.naming_prefix}-igw"
     }
 }
 
@@ -37,7 +37,7 @@ resource "aws_route_table" "create_route_table" {
     vpc_id = aws_vpc.create_vpc.id
 
     route {
-        cidr_block = "10.0.0.0/16"
+        cidr_block = var.vpc_cidr
         gateway_id = "local"
     }
     route {
@@ -46,7 +46,7 @@ resource "aws_route_table" "create_route_table" {
     }
 
     tags = {
-        Name = "morel-route-table"
+        Name = "${var.naming_prefix}-route-table"
     }
 }
 
