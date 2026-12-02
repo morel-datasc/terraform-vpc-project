@@ -37,29 +37,6 @@ variable "instance_type" {
     description = "The type of EC2 instance to create. Default value is t2.micro."
 }
 
-variable "vpc_cidr" {
-    type = string
-    default = "10.0.0.0/16"
-    description = "The CIDR block for the VPC. Default value is 10.0.0.0/16."
-}
-
-variable "pub_subnet_cidr" {
-    type = string
-    default = "10.0.1.0/24"
-    description = "The CIDR block for the public subnet. Default value is 10.0.1.0/24."
-}
-
-variable "prv_subnet_cidr" {
-    type = string
-    default = "10.0.101.0/24"
-    description = "The CIDR block for the private subnet. Default value is 10.0.101.0/24."
-}
-
-variable "ssh_ip" {
-    type = string
-    description = "The IP address allowed to SSH into the EC2 instance."
-}
-
 variable "naming_prefix" {
     type = string
     description = "The naming prefix to use for resources."
